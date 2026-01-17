@@ -191,7 +191,7 @@ class MainWindow(QMainWindow):
                 clipboard = QGuiApplication.clipboard()
                 # Indicate mime type to clipboard
                 clipboard.setMimeData(mimeData)
-        if arg == "FAILED":
+        if "FAILED" in arg:
             return
         # Write the SVG data to a temporary file
         with tempfile.TemporaryDirectory() as tempdir:
