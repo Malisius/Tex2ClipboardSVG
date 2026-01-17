@@ -171,19 +171,15 @@ class MainWindow(QMainWindow):
             )
             return "SUCCESS"
         except ValueError:
-            plot.close(img)
             return "FAILED"
         except Exception as rendererr:
-            plot.close(img)
             return f"FAILED: {rendererr}"
         finally:
             plot.close(img)
-            if self.properties.equation == r"\text{ }":
-                return "EMPTY"
 
     # Retrieve SVG byte array and send to clipboard with MIME data
     def createSVG(self, arg):
-        if arg == "SUCCESS" or arg == "EMPTY":
+        if arg == "SUCCESS":
             # Retrieve SVG byte array
             byte_array = QByteArray(self.properties.byteIO.getvalue())
             # Initialize mime data as qmimedata object, thanks qt
